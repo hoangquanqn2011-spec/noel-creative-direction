@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOËL — Định hướng sáng tạo &amp; Nguyên lý thiết kế v1.0</title>
+<meta name="description" content="Định hướng sáng tạo và hệ nguyên lý thiết kế cho NOËL — nền tảng trải nghiệm 3D Giáng Sinh. Nghiên cứu cảm hứng từ MotionSites, chắt lọc nguyên lý, tạo bản sắc thị giác nguyên bản.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink-0:#050C0F;
+    --ink-1:#0A1418;
+    --ink-2:#0E1D23;
+    --ink-3:#152A31;
+    --line:rgba(242,238,230,.10);
+    --line-strong:rgba(242,238,230,.22);
+    --mist-3:#48605F;
+    --mist-2:#7C9498;
+    --mist-1:#A9BFC2;
+    --snow:#F2EEE6;
+    --candle:#F0B15E;
+    --ember:#C4553A;
+    --brass:#C9A227;
+    --aurora:#7FE3C4;
+    --ice:#7FA8D9;
+
+    --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+    --sans:"Be Vietnam Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+
+    --measure:66ch;
+    --pad:clamp(20px,5vw,72px);
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+
+  body{
+    margin:0;
+    background:var(--ink-1);
+    color:var(--snow);
+    font-family:var(--sans);
+    font-weight:300;
+    font-size:16px;
+    line-height:1.72;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    background-image:
+      radial-gradient(1100px 620px at 78% -8%, rgba(240,177,94,.10), transparent 62%),
+      radial-gradient(900px 700px at 6% 22%, rgba(127,168,217,.07), transparent 60%),
+      radial-gradient(1000px 800px at 90% 88%, rgba(127,227,196,.045), transparent 62%);
+    background-attachment:fixed;
+  }
+
+  ::selection{background:rgba(240,177,94,.24);color:#fff}
+
+  .progress{
+    position:fixed;top:0;left:0;height:1px;width:0%;
+    background:linear-gradient(90deg,var(--ember),var(--candle));
+    z-index:90;transition:width .08s linear;
+  }
+
+  .topbar{
+    position:fixed;top:0;left:0;right:0;z-index:80;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:24px;
+    padding:14px var(--pad);
+    background:rgba(10,20,24,.72);
+    backdrop-filter:blur(14px) saturate(120%);
+    -webkit-backdrop-filter:blur(14px) saturate(120%);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{
+    font-family:var(--serif);font-size:15px;letter-spacing:.34em;
+    text-transform:uppercase;color:var(--snow);text-decoration:none;
+  }
+  .brand span{color:var(--candle)}
+  .nav{display:flex;gap:22px;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+  .nav a{color:var(--mist-2);text-decoration:none;transition:color .24s var(--ease);white-space:nowrap}
+  .nav a:hover,.nav a:focus-visible{color:var(--candle)}
+  @media (max-width:820px){ .nav{display:none} }
+
+  main{position:relative;z-index:1}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 var(--pad)}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100svh;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:118px 0 76px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-glow{
+    position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(520px 380px at 18% 62%, rgba(196,85,58,.20), transparent 70%),
+      radial-gradient(620px 460px at 76% 34%, rgba(240,177,94,.13), transparent 70%);
+    filter:blur(6px);
+  }
+  .eyebrow{
+    font-family:var(--mono);font-size:11px;letter-spacing:.30em;
+    text-transform:uppercase;color:var(--mist-2);margin:0 0 34px;
+    display:flex;align-items:center;gap:14px;
+  }
+  .eyebrow::before{content:"";width:44px;height:1px;background:var(--line-strong)}
+  h1{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(42px,6.6vw,94px);
+    line-height:.98;letter-spacing:-.022em;
+    margin:0 0 28px;max-width:15ch;
+  }
+  h1 em{font-style:italic;color:var(--candle)}
+  .hero-sub{
+    max-width:52ch;font-size:clamp(15px,1.6vw,18px);
+    color:var(--mist-1);line-height:1.68;margin:0 0 46px;
+  }
+  .hero-meta{
+    display:flex;flex-wrap:wrap;gap:12px 34px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.13em;
+    color:var(--mist-3);text-transform:uppercase;
+    border-top:1px solid var(--line);padding-top:22px;
+  }
+  .hero-meta b{color:var(--mist-1);font-weight:400}
+
+  .study-strip{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    gap:1px;background:var(--line);
+    border:1px solid var(--line);
+    margin-top:clamp(34px,4.6vw,60px);
+  }
+  .study{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--ink-2)}
+  .study::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(to top,rgba(5,12,15,.92) 0%,rgba(5,12,15,.10) 58%,transparent 100%);
+  }
+  .study-label{
+    position:absolute;left:14px;right:14px;bottom:13px;z-index:2;
+    font-family:var(--mono);font-size:10px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--snow);
+  }
+  .study-label i{display:block;font-style:normal;color:var(--mist-2);letter-spacing:.1em;margin-top:5px;font-size:9px}
+
+  .s-aurora{background:
+      repeating-linear-gradient(104deg, rgba(127,227,196,.00) 0 26px, rgba(127,227,196,.10) 26px 42px, rgba(127,227,196,.00) 42px 74px),
+      radial-gradient(120% 58% at 26% 6%, rgba(127,227,196,.62), transparent 60%),
+      radial-gradient(95% 46% at 72% 22%, rgba(127,168,217,.50), transparent 62%),
+      radial-gradient(130% 64% at 52% 4%, rgba(185,140,255,.36), transparent 66%),
+      linear-gradient(180deg,#0C1F28 0%,#08131A 58%,#050D12 100%);}
+  .s-alpine{background:
+      radial-gradient(46% 30% at 50% 88%, rgba(240,177,94,.42), transparent 68%),
+      radial-gradient(80% 34% at 50% 96%, rgba(127,168,217,.34), transparent 74%),
+      linear-gradient(168deg, rgba(255,255,255,.05) 0%, transparent 34%),
+      linear-gradient(180deg,#071019 0%,#0C2030 44%,#17384A 100%);}
+  .s-room{background:
+      radial-gradient(42% 40% at 22% 84%, rgba(240,140,60,.72), transparent 66%),
+      radial-gradient(30% 26% at 30% 74%, rgba(255,214,150,.52), transparent 62%),
+      radial-gradient(40% 34% at 78% 34%, rgba(127,168,217,.30), transparent 70%),
+      linear-gradient(180deg,#150D0A 0%,#1D110C 54%,#0A0605 100%);}
+  .s-forest{background:
+      linear-gradient(96deg, transparent 24%, rgba(240,177,94,.16) 42%, rgba(240,177,94,.05) 58%, transparent 72%),
+      radial-gradient(34% 28% at 60% 60%, rgba(240,177,94,.46), transparent 66%),
+      radial-gradient(120% 58% at 38% 12%, rgba(127,227,196,.18), transparent 68%),
+      linear-gradient(180deg,#0B181B 0%,#0C1E1C 50%,#060F0E 100%);}
+
+  @media (max-width:700px){
+    .study-strip{grid-template-columns:repeat(2,1fr)}
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:clamp(72px,10vw,132px) 0;border-top:1px solid var(--line)}
+  .sec-head{
+    display:grid;grid-template-columns:88px 1fr;gap:clamp(16px,3vw,40px);
+    align-items:start;margin-bottom:clamp(34px,5vw,58px);
+  }
+  .sec-num{
+    font-family:var(--mono);font-size:11px;letter-spacing:.2em;
+    color:var(--candle);padding-top:12px;
+  }
+  h2{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(28px,4.2vw,52px);
+    line-height:1.08;letter-spacing:-.018em;margin:0 0 16px;
+  }
+  h2 em{font-style:italic;color:var(--candle)}
+  .lede{max-width:var(--measure);color:var(--mist-1);font-size:clamp(15px,1.5vw,17px);margin:0}
+  @media (max-width:640px){ .sec-head{grid-template-columns:1fr;gap:10px} .sec-num{padding-top:0} }
+
+  h3{
+    font-family:var(--sans);font-weight:500;font-size:13px;
+    letter-spacing:.14em;text-transform:uppercase;
+    color:var(--snow);margin:0 0 14px;
+  }
+  p{max-width:var(--measure)}
+  .body p{margin:0 0 18px;color:var(--mist-1)}
+  .body p:last-child{margin-bottom:0}
+  .body strong{color:var(--snow);font-weight:500}
+
+  /* ---------- CALLOUT ---------- */
+  .callout{
+    border:1px solid rgba(240,177,94,.28);
+    background:linear-gradient(180deg,rgba(240,177,94,.07),rgba(240,177,94,.02));
+    padding:clamp(20px,3vw,30px);
+    margin:0 0 30px;
+    max-width:none;
+  }
+  .callout .tag{
+    font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--candle);margin-bottom:12px;
+  }
+  .callout p{color:var(--mist-1);font-size:15px;max-width:74ch;margin:0 0 12px}
+  .callout p:last-child{margin-bottom:0}
+
+  /* ---------- GRID / CARDS ---------- */
+  .grid{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:34px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  @media (max-width:900px){ .g3,.g4{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:600px){ .g2,.g3,.g4{grid-template-columns:1fr} }
+
+  .card{background:var(--ink-1);padding:clamp(20px,2.6vw,30px)}
+  .card .k{
+    font-family:var(--mono);font-size:10px;letter-spacing:.2em;
+    color:var(--mist-3);text-transform:uppercase;display:block;margin-bottom:14px;
+  }
+  .card h4{
+    font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.24;
+    margin:0 0 10px;letter-spacing:-.01em;
+  }
+  .card p{font-size:14px;color:var(--mist-2);line-height:1.66;margin:0}
+  .card p+p{margin-top:10px}
+  .card ul{margin:12px 0 0;padding-left:16px;font-size:13.5px;color:var(--mist-2);line-height:1.72}
+  .card li{margin-bottom:6px}
+  .card li::marker{color:var(--candle)}
+
+  /* ---------- TABLES ---------- */
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);margin-top:30px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:600px}
+  th{
+    text-align:left;font-family:var(--mono);font-weight:400;
+    font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--mist-3);padding:14px 18px;border-bottom:1px solid var(--line-strong);
+    background:var(--ink-2);white-space:nowrap;
+  }
+  td{
+    padding:14px 18px;border-bottom:1px solid var(--line);
+    color:var(--mist-1);vertical-align:top;line-height:1.6;
+  }
+  tr:last-child td{border-bottom:none}
+  td strong{color:var(--snow);font-weight:500}
+  td code,code{
+    font-family:var(--mono);font-size:12px;
+    background:rgba(242,238,230,.06);padding:2px 6px;color:var(--candle);
+  }
+
+  /* ---------- PALETTE ---------- */
+  .swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:30px}
+  @media (max-width:820px){ .swatches{grid-template-columns:repeat(3,1fr)} }
+  @media (max-width:520px){ .swatches{grid-template-columns:repeat(2,1fr)} }
+  .sw{background:var(--ink-1)}
+  .sw .chip{height:104px;position:relative}
+  .sw .chip::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+  .sw .meta{padding:12px 14px 16px}
+  .sw .name{font-size:13px;color:var(--snow);display:block;margin-bottom:3px;font-weight:400}
+  .sw .hex{font-family:var(--mono);font-size:10.5px;color:var(--mist-3);letter-spacing:.06em}
+  .sw .role{font-size:11.5px;color:var(--mist-2);margin-top:8px;line-height:1.5;display:block}
+
+  /* ---------- TYPE SPECIMEN ---------- */
+  .specimen{
+    border:1px solid var(--line);padding:clamp(24px,4vw,46px);
+    margin-top:30px;background:var(--ink-2);
+  }
+  .specimen .display{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(30px,4.6vw,60px);line-height:1.06;letter-spacing:-.02em;
+    margin:0 0 22px;color:var(--snow);
+  }
+  .specimen .display em{color:var(--candle)}
+  .specimen .ui{font-size:14px;color:var(--mist-1);max-width:60ch;margin:0}
+  .specimen .label{
+    font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--mist-3);margin-bottom:20px;display:block;
+  }
+  .diacritic{color:var(--candle);font-style:normal;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-color:rgba(240,177,94,.4)}
+
+  /* ---------- WORLD CARDS ---------- */
+  .worlds{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:36px}
+  @media (max-width:860px){ .worlds{grid-template-columns:1fr} }
+  .world{border:1px solid var(--line);background:var(--ink-1);display:flex;flex-direction:column}
+  .world .plate{height:200px;position:relative}
+  .world .plate::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(to top,rgba(10,20,24,.94) 0%,rgba(10,20,24,.28) 34%,transparent 72%);
+  }
+  .world .plate .idx{
+    position:absolute;top:16px;left:18px;z-index:2;
+    font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:rgba(242,238,230,.66);
+  }
+  .world .inner{padding:clamp(20px,3vw,30px);flex:1}
+  .world h4{font-family:var(--serif);font-weight:400;font-size:23px;margin:0 0 4px;letter-spacing:-.01em}
+  .world .sub{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--candle);margin-bottom:16px}
+  .world p{font-size:13.5px;color:var(--mist-2);line-height:1.7;margin:0 0 14px}
+  .world .facts{border-top:1px solid var(--line);margin-top:auto;padding-top:14px;display:grid;gap:7px}
+  .world .fact{display:grid;grid-template-columns:88px 1fr;gap:10px;font-size:12px;color:var(--mist-2)}
+  .world .fact b{font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mist-3);padding-top:2px}
+  .world .test{margin-top:14px;border-top:1px dashed var(--line-strong);padding-top:12px;font-size:12px;color:var(--mist-2);font-style:italic;line-height:1.62}
+
+  /* ---------- QUOTE ---------- */
+  .quote{
+    font-family:var(--serif);font-size:clamp(20px,2.8vw,32px);line-height:1.42;
+    color:var(--snow);max-width:30ch;margin:44px 0 0;letter-spacing:-.01em;
+  }
+  .quote span{color:var(--candle);font-style:italic}
+
+  /* ---------- PHASES ---------- */
+  .phase{
+    display:grid;grid-template-columns:64px 1fr 200px;gap:clamp(14px,2.4vw,28px);
+    padding:22px 0;border-bottom:1px solid var(--line);align-items:start;
+  }
+  .phase:first-child{border-top:1px solid var(--line)}
+  .phase .p-num{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--candle);padding-top:4px}
+  .phase h4{margin:0 0 6px;font-size:15px;font-weight:500;color:var(--snow);letter-spacing:0}
+  .phase p{margin:0;font-size:13.5px;color:var(--mist-2);max-width:64ch;line-height:1.66}
+  .phase .exit{font-size:12px;color:var(--mist-2);line-height:1.6}
+  .phase .exit b{
+    display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--mist-3);margin-bottom:6px;font-weight:400;
+  }
+  @media (max-width:760px){ .phase{grid-template-columns:44px 1fr} .phase .exit{grid-column:2} }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--line);padding:48px 0 64px;
+    font-size:12px;color:var(--mist-3);
+  }
+  footer .row{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between}
+  footer .mono{font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;font-size:10px}
+
+  /* ---------- REVEAL ---------- */
+  .rv{transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  body.js .rv{opacity:0;transform:translateY(14px)}
+  body.js .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){ .rv,body.js .rv{opacity:1;transform:none;transition:none} }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <a class="brand" href="#top">NOËL</a>
+  <nav class="nav">
+    <a href="#s00">Trạng thái</a>
+    <a href="#s01">Luận đề</a>
+    <a href="#s02">Ánh sáng</a>
+    <a href="#s05">Chuyển động</a>
+    <a href="#s07">Bốn thế giới</a>
+    <a href="#s10">Lộ trình</a>
+    <a href="#s12">Quyết định</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" style="border-top:none">
+    <div class="hero-glow"></div>
+    <div class="wrap">
+      <p class="eyebrow">Định hướng sáng tạo · v1.0</p>
+      <h1>Ánh sáng được giữ <em>trong sương</em></h1>
+      <p class="hero-sub">
+        Một luận đề thị giác cho NOËL: không phải tuyết, mà là <b style="color:var(--snow);font-weight:500">cách ánh sáng cư xử</b>
+        trong từng môi trường. Bốn thế giới, một định luật vật lý, một bản sắc không thể nhầm với bất kỳ tham chiếu nào.
+      </p>
+      <div class="hero-meta">
+        <span>Phạm vi <b>Nghiên cứu · Định hướng</b></span>
+        <span>Nguồn cảm hứng <b>MotionSites (chỉ tham chiếu)</b></span>
+        <span>Trạng thái code <b>Chưa triển khai</b></span>
+        <span>Chờ duyệt <b>Pha 2</b></span>
+      </div>
+
+      <div class="study-strip" aria-label="Bốn bài nghiên cứu ánh sáng">
+        <div class="study s-aurora"><div class="study-label">Bài 01 · Băng<i>Khúc xạ · 9.000–12.000K</i></div></div>
+        <div class="study s-alpine"><div class="study-label">Bài 02 · Cao độ<i>Không khí loãng · 7.500K</i></div></div>
+        <div class="study s-room"><div class="study-label">Bài 03 · Gỗ &amp; Lửa<i>Hấp thụ · 2.200K</i></div></div>
+        <div class="study s-forest"><div class="study-label">Bài 04 · Sương &amp; Tán lá<i>Tán xạ · 8.000K</i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 00 ============ -->
+  <section id="s00">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-num">00</div>
+        <div>
+          <h2>Trạng thái thực tế &amp; phương pháp</h2>
+          <p class="lede">Trước khi thiết kế bất cứ điều gì, phải nói rõ cái gì đang tồn tại và cái gì không.</p>
+        </div>
+      </div>
+
+      <div class="callout rv">
+        <div class="tag">Ghi chú trung thực — bắt buộc đọc</div>
+        <p>
+          Workspace hiện tại <strong>trống</strong>. Không có repository NOËL, không có <code>package.json</code>,
+          không có scene, không có particle engine, không có asset 3D. Yêu cầu "audit toàn bộ repo trước khi sửa"
+          <strong>không thể thực hiện</strong> vì không có gì để audit.
+        </p>
+        <p>
+          Vì vậy tài liệu này là <strong>định hướng + kiến trúc đề xuất</strong>, không phải bản mô tả một hệ thống đã có.
+          Mọi con số hiệu năng bên dưới là <strong>ngân sách mục tiêu</strong> cần đo, không phải kết quả đo.
+          Không có dòng nào trong tài liệu này tuyên bố một tính năng "đã hoàn thành".
+        </p>
+      </div>
+
+      <div class="grid g2 rv">
+        <div class="card">
+          <span class="k">Hướng A — khuyến nghị</span>
+          <h4>Xây mới từ nền tảng sạch</h4>
+          <p>Dựng repo TypeScript + Vite + Three.js theo kiến trúc module trong tài liệu này. Ưu điểm: không gánh nợ kỹ thuật, không phải "giữ tương thích" với code chưa nhìn thấy.</p>
+          <p>Điều kiện: chấp nhận rằng "giữ nguyên bản sắc hiện có" được hiểu là <em>bản sắc thương hiệu</em>, không phải bản sắc codebase.</p>
+        </div>
+        <div class="card">
+          <span class="k">Hướng B — nếu bạn có repo</span>
+          <h4>Audit trước, sửa sau</h4>
+          <p>Bạn cung cấp đường dẫn tới project NOËL hiện tại. Tôi sẽ đọc thật: entry point, dependency, scene graph, shader, asset, bundle size, rồi mới đề xuất chỗ sửa.</p>
+          <p>Đây là hướng duy nhất trung thực nếu tồn tại code cũ — nhưng cần dữ liệu đầu vào.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:clamp(44px,6vw,72px)" class="rv">
+        <h3>MotionSites được dùng như thế nào</h3>
+        <div class="body">
+          <p>
+            MotionSites là thư viện ~1.000+ prompt mô tả các website từng đạt giải, tổ chức theo
+            <strong>vai trò chức năng</strong> của từng khối (Footer, CTA, Pricing, Features, Testimonial,
+            Bento, Marquee, Tabs, Accordion, Slider, Cards, Login, 404, Dashboard) cùng các gallery riêng cho
+            background động, app UI và template trọn gói. Trang chi tiết từng prompt bị khoá sau paywall —
+            nên phân tích dưới đây dựa trên <strong>taxonomy công khai, tên gọi, và cấu trúc gallery</strong>,
+            không dựa trên mã nguồn hay prompt nội bộ của họ.
+          </p>
+          <p>
+            <strong>Dùng:</strong> quan sát mẫu hình thị giác, mổ xẻ vì sao một bố cục "trông đắt tiền",
+            rồi rút ra nguyên lý trừu tượng. <strong>Không dùng:</strong> sao chép prompt, dựng lại layout,
+            lấy tên style làm template, hay mô phỏng bản sắc thương hiệu nào.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid g3 rv">
+        <div class="card">
+          <span class="k">Quan sát 01</span>
+          <h4>Taxonomy theo chức năng, không theo phong cách</h4>
+          <p>Việc phân loại theo "Footer / Pricing / CTA" cho thấy ngành đã hội tụ về một bộ từ vựng component chung. Component không còn là nơi tạo khác biệt.</p>
+        </div>
+        <div class="card">
+          <span class="k">Quan sát 02</span>
+          <h4>"Liquid glass" đã thành mặc định</h4>
+          <p>Glassmorphism xuất hiện dày đặc tới mức nó là dấu hiệu của sự an toàn, không phải của gu. Dùng nguyên bản = trông giống mọi site khác trong gallery.</p>
+        </div>
+        <div class="card">
+          <span class="k">Quan sát 03</span>
+          <h4>Site 3D mạnh đều dùng chung một "vật lý"</h4>
+          <p>Cái làm nên chất lượng không phải hiệu ứng, mà là <em>tính nhất quán</em> của một hệ easing, một mô hình nhiễu, một quy tắc ánh sáng, xuyên suốt toàn trang.</p>
+        </div>
+        <div class="card">
+          <span class="k">Quan sát 04</span>
+          <h4>Cuộn = camera, section = trạm dừng</h4>
+          <p>Mẫu hình phổ biến: scroll điều khiển camera dolly, mỗi section là một trạm. Hiệu quả, nhưng dễ biến trang thành slideshow có parallax.</p>
+        </div>
+        <div class="card">
+          <span class="k">Quan sát 05</span>
+          <h4>Typography làm 80% công việc</h4>
+          <p>Các mẫu mạnh dùng serif display rất lớn, tracking âm, đặt cạnh sans rất nhỏ. Khoảng cách kích thước 8:1 tạo uy quyền thị giác — không phải việc chọn font lạ.</p>
+        </div>
+        <div class="card">
+          <span class="k">Quan sát 06</span>
+          <h4>Kỷ luật màu: gần đơn sắc + 1 điểm nhấn</h4>
+          <p>Nền gần trung tính, một màu bão hoà chiếm dưới ~8% diện tích pixel. Đây là thứ tạo cảm giác "cao cấp" rẻ nhất và bị vi phạm nhiều nhất.</p>
+        </div>
+      </div>
+
+      <p class="quote rv">Bắt chước một bố cục thì mất ba ngày. <span>Hiểu vì sao nó hiệu quả</span> thì mới xây được thứ khác hẳn.</p>
+    </div>
+  </section>
+
+  <!-- ============ 01 ============ -->
+  <section id="s01">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-num">01</div>
+        <div>
+          <h2>Luận đề: <em>Ánh sáng trong sương</em></h2>
+          <p class="lede">Một câu duy nhất giải thích mọi quyết định thị giác. Nếu một lựa chọn không phục vụ câu này, nó bị loại.</p>
+        </div>
+      </div>
+
+      <div class="body rv">
+        <p>
+          Hầu hết website Giáng Sinh 3D được tổ chức quanh <strong>tuyết</strong>: hạt trắng rơi, cây thông phát sáng,
+          nền xanh đêm. Đó là hình ảnh của một mùa đông khô, lạnh, miền núi — đẹp nhưng đã cạn ý nghĩa.
+        </p>
+        <p>
+          NOËL chọn một tiền đề khác: <strong>Giáng Sinh là ánh sáng trong bóng tối ẩm</strong>. Nến, lửa, đèn dây,
+          cực quang, đèn lồng — tất cả đều là nguồn sáng nhỏ, đặt trong một môi trường có hơi nước. Hơi nước
+          <em>tán xạ</em> ánh sáng. Tán xạ tạo ra quầng, tạo ra chiều sâu, tạo ra cảm giác ấm.
+        </p>
+        <p>
+          Vì thế luận đề là: <strong>mỗi thế giới là một bài nghiên cứu về cách ánh sáng cư xử trong một môi trường vật chất cụ thể</strong>.
+          Không phải bốn phong cảnh. Bốn định luật quang học, bốn cảm xúc.
+        </p>
+      </div>
+
+      <div class="grid g3 rv">
+        <div class="card">
+          <span class="k">Trụ 01</span>
+          <h4>Ánh sáng là vật liệu</h4>
+          <p>Ánh sáng không phải hiệu ứng phủ lên cảnh. Nó là vật liệu có khối lượng thị giác: có nhiệt độ, có bán kính tán xạ, có tốc độ thay đổi. UI, particle, camera đều phải tuân theo nó.</p>
+        </div>
+        <div class="card">
+          <span class="k">Trụ 02</span>
+          <h4>Mùa đông ẩm, không phải mùa đông khô</h4>
+          <p>Đây là khác biệt bản địa: cái lạnh Việt Nam ẩm, sương mù buổi tối, mặt đường ướt phản chiếu, hơi nước bám kính. Nó cho NOËL một texture không tham chiếu nào có.</p>
+        </div>
+        <div class="card">
+          <span class="k">Trụ 03</span>
+          <h4>Kiến trúc là giao diện</h4>
+          <p>Nội dung không nổi trên các tấm kính. Nó nằm trong <em>ô cửa</em>: khung cửa sổ, gờ lò sưởi, gáy sách, móc treo. Bố cục suy ra từ kiến trúc của cảnh, không từ grid phủ lên.</p>
+        </div>
+      </div>
+
+      <p class="quote rv">Không phải "một website có cảnh 3D". <span>Một không gian có giao diện.</span></p>
+    </div>
+  </section>
+
+  <!-- ============ 02 ============ -->
+  <section id="s02">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-num">02</div>
+        <div>
+          <h2>Hệ màu &amp; chữ ký nhiệt độ</h2>
+          <p class="lede">Màu không được chọn theo sở thích. Màu được suy ra từ nhiệt độ màu của nguồn sáng trong từng thế giới.</p>
+        </div>
+      </div>
+
+      <div class="swatches rv">
+        <div class="sw"><div class="chip" style="background:#0A1418"></div><div class="meta"><span class="name">Đêm ẩm</span><span class="hex">#0A1418</span><span class="role">Nền chủ đạo. Không bao giờ dùng đen tuyệt đối.</span></div></div>
+        <div class="sw"><div class="chip" style="background:#152A31"></div><div class="meta"><span class="name">Vực</span><span class="hex">#152A31</span><span class="role">Lớp trung gian, bề mặt UI, viền khối.</span></div></div>
+        <div class="sw"><div class="chip" style="background:#7C9498"></div><div class="meta"><span class="name">Sương</span><span class="hex">#7C9498</span><span class="role">Chữ phụ, nhãn, metadata. Tương phản ≥ 4.5:1.</span></div></div>
+        <div class="sw"><div class="chip" style="background:#F2EEE6"></div><div class="meta"><span class="name">Tuyết</span><span class="hex">#F2EEE6</span><span class="role">Chữ chính. Trắng ấm, tuyệt đối không #FFFFFF.</span></div></div>
+        <div class="sw"><div class="chip" style="background:#F0B15E"></div><div class="meta"><span class="name">Nến</span><span class="hex">#F0B15E</span><span class="role">Điểm nhấn ấm. Chỉ dùng cho thứ đang phát sáng.</span></div></div>
+        <div class="sw"><div class="chip" style="background:#C4553A"></div><div class="meta"><span class="name">Than hồng</span><span class="hex">#C4553A</span><span class="role">Lõi lửa, trạng thái hover mạnh, cảnh báo.</span></div></div>
+        <div class="sw"><div class="chip" style="background:#C9A227"></div><div class="meta"><span class="name">Đồng</span><span class="hex">#C9A227</span><span class="role">Kim loại, đường kẻ nhấn, chi tiết trang trí.</span></div></div>
+        <div class="sw"><div class="chip" style="background:#7FE3C4"></div><div class="meta"><span class="name">Cực quang</span><span class="hex">#7FE3C4</span><span class="role">Lạnh sinh học. Chỉ xuất hiện ở Bài 01 &amp; 04.</span></div></div>
+        <div class="sw"><div class="chip" style="background:#7FA8D9"></div><div class="meta"><span class="name">Băng</span><span class="hex">#7FA8D9</span><span class="role">Ánh trăng, phản chiếu tuyết, ánh sáng ngoài cửa sổ.</span></div></div>
+        <div class="sw"><div class="chip" style="background:#B98CFF"></div><div class="meta"><span class="name">Tím cực quang</span><span class="hex">#B98CFF</span><span class="role">Chỉ trong dải màu cực quang, không dùng cho UI.</span></div></div>
+      </div>
+
+      <div class="tbl-wrap rv">
+        <table>
+          <thead>
+            <tr><th>Thế giới</th><th>Nhiệt độ chủ đạo</th><th>Nguồn ấm</th><th>Tỷ lệ ấm : lạnh</th><th>Điều cấm</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Bài 01 — Băng</strong></td><td>9.000–12.000K</td><td>Đèn vàng trên cây (2.700K)</td><td>15 : 85</td><td>Không dùng đỏ bão hoà; không bloom &gt; 2 lớp</td></tr>
+            <tr><td><strong>Bài 02 — Cao độ</strong></td><td>7.500K</td><td>Dây đèn, quà phát sáng</td><td>25 : 75</td><td>Không sương dày; giữ không khí trong</td></tr>
+            <tr><td><strong>Bài 03 — Gỗ &amp; Lửa</strong></td><td>2.200K nội thất / 6.500K cửa sổ</td><td>Lò sưởi, nến, đèn bàn</td><td>70 : 30</td><td>Không để lửa cháy quá sáng; không xanh trong phòng</td></tr>
+            <tr><td><strong>Bài 04 — Sương</strong></td><td>8.000K</td><td>Đèn lồng dọc lối đi</td><td>30 : 70</td><td>Không lạm dụng god-ray; không tím hoá toàn cảnh</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="body rv" style="margin-top:34px">
+        <p>
+          <strong>Quy tắc vàng:</strong> màu ấm chỉ được xuất hiện ở nơi có nguồn sáng thực trong cảnh.
+          Không tô nền bằng amber, không dùng amber làm màu fill của button lớn. Khi ấm trở thành màu nền,
+          nó mất quyền biểu đạt "đây là ánh sáng" — và toàn bộ luận đề sụp.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 ============ -->
+  <section id="s03">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-num">03</div>
+        <div>
+          <h2>Typography &amp; bài kiểm tra dấu</h2>
+          <p class="lede">Tiếng Việt có 134 ký tự dựng sẵn với dấu chồng hai tầng. Đây là bộ lọc loại bỏ phần lớn font display đẹp trên thị trường.</p>
+        </div>
+      </div>
+
+      <div class="specimen rv">
+        <span class="label">Playfair Display · 400 · tracking −0.02em · cỡ 96px</span>
+        <p class="display">Đêm Giáng Sinh, <em>sương</em> phủ kín phố cổ — <span class="diacritic">ngọn nến vẫn cháy</span>.</p>
+        <span class="label" style="margin-top:26px">Be Vietnam Pro · 300 · 14px / 1.7</span>
+        <p class="ui">
+          Chuỗi kiểm tra dấu đầy đủ: Ậ Ễ Ộ Ữ Ỹ Ẳ Ẵ Ặ Ỡ Ợ Ử Ự. Nếu bất kỳ dấu nào bị cắt, lệch baseline,
+          hoặc mất dấu móc câu, font đó bị loại — không thương lượng.
+        </p>
+      </div>
+
+      <div class="grid g2 rv">
+        <div class="card">
+          <span class="k">Cặp font</span>
+          <h4>Playfair Display + Be Vietnam Pro</h4>
+          <p><strong>Display:</strong> Playfair Display — serif tương phản cao, có subset tiếng Việt trên Google Fonts, italic đẹp ở cỡ lớn.</p>
+          <p><strong>UI:</strong> Be Vietnam Pro — được thiết kế cho tiếng Việt, dấu chồng hai tầng rõ ràng ở cỡ 12–14px, đây là điều kiện sống còn cho nhãn nhỏ.</p>
+          <p style="color:var(--mist-3)">Bắt buộc xác minh lại ở bước build: render toàn bộ 134 ký tự và chụp ảnh so sánh trước khi chốt.</p>
+        </div>
+        <div class="card">
+          <span class="k">Thang cỡ</span>
+          <h4>Tỷ lệ 8:1 giữa display và UI</h4>
+          <ul>
+            <li>Display: <code>clamp(44px, 7.4vw, 104px)</code></li>
+            <li>H2: <code>clamp(28px, 4.2vw, 52px)</code></li>
+            <li>Body: <code>15–17px</code>, line-height 1.7</li>
+            <li>Nhãn: <code>10–11px</code>, tracking <code>.18em</code>, uppercase</li>
+            <li>Độ đo dòng: <code>66ch</code> cho văn xuôi</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="k">Quy tắc</span>
+          <h4>Serif chỉ để nói, sans để chỉ</h4>
+          <p>Serif dành cho nội dung cảm xúc và tiêu đề. Sans dành cho điều khiển, nhãn, số liệu, metadata. Không trộn vai trò — đó là thứ khiến giao diện đọc như được thiết kế chứ không phải được ghép.</p>
+        </div>
+        <div class="card">
+          <span class="k">Quy tắc</span>
+          <h4>Không chữ nào dưới 10px</h4>
+          <p>Nhãn mono 10px là giới hạn tuyệt đối, chỉ dùng cho metadata không cần đọc kỹ. Mọi nội dung cần đọc nằm ở ≥ 14px. Trên mobile, nhãn tăng lên 11px.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 ============ -->
+  <section id="s04">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-num">04</div>
+        <div>
+          <h2>Mười vật liệu, mười tham số</h2>
+          <p class="lede">Chất liệu là thứ phân biệt một cảnh "trông 3D" với một cảnh "là 3D". Mỗi vật liệu có ngân sách kỹ thuật riêng.</p>
+        </div>
+      </div>
+
+      <div class="tbl-wrap rv">
+        <table>
+          <thead>
+            <tr><th>Vật liệu</th><th>Tham số PBR chính</th><th>Yêu cầu kỹ thuật</th><th>Bẫy thường gặp</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Tán lá thông</strong></td><td>roughness .55–.75, sheen .2, double-sided</td><td>Alpha <em>test</em> (không blend) để tránh lỗi sắp xếp; instanced theo tầng cành</td><td>Dùng alpha blend → viền răng cưa và sắp xếp sai</td></tr>
+            <tr><td><strong>Gỗ</strong></td><td>roughness .45, clearcoat .1 trên bề mặt đánh bóng</td><td>Roughness map có biến thiên, không đồng nhất</td><td>Gỗ phẳng tuyệt đối → trông như nhựa</td></tr>
+            <tr><td><strong>Thuỷ tinh (quả cầu)</strong></td><td>transmission .9, IOR 1.5, thickness 2mm, roughness .05</td><td>Cần render target riêng cho transmission; giới hạn số lượng vật thể truyền sáng</td><td>Bật transmission cho 40 quả cầu → sụt FPS</td></tr>
+            <tr><td><strong>Kim loại (đồng thau)</strong></td><td>metalness 1.0, roughness .25–.40</td><td>Bắt buộc có env map; không có IBL thì kim loại thành màu đen</td><td>Thiếu environment → mất toàn bộ giá trị</td></tr>
+            <tr><td><strong>Vải (nhung, len)</strong></td><td>sheen .6, sheenRoughness .4, roughness .9</td><td>Cần sheen layer riêng; normal map dạng sợi</td><td>Dùng da làm vải → cảm giác nhựa</td></tr>
+            <tr><td><strong>Băng</strong></td><td>transmission .7, roughness .15, thickness 30cm</td><td>WebGL không có tán sắc thật → giả lập bằng lệch kênh màu 2 mẫu</td><td>Hứa "dispersion" khi backend không hỗ trợ</td></tr>
+            <tr><td><strong>Tuyết</strong></td><td>roughness .85, subsurface nhẹ</td><td>Lấp lánh bằng nhiễu normal-map, không bằng particle</td><td>Dùng point sprite cho toàn bộ tuyết → nhiễu hạt</td></tr>
+            <tr><td><strong>Đá</strong></td><td>roughness .7, AO nướng sẵn</td><td>Không dùng SSAO cho đá xa; nướng vào vertex color</td><td>Tính AO realtime cho cả núi → lãng phí</td></tr>
+            <tr><td><strong>Gốm</strong></td><td>clearcoat 1.0, roughness .15</td><td>Men bóng cần phản xạ sắc nét → env map độ phân giải cao</td><td>Env map 256px → phản xạ nhoè</td></tr>
+            <tr><td><strong>Bề mặt phát sáng</strong></td><td>emissive, HDR &gt; 1.0</td><td>Bloom ngưỡng trên 1.0; cấm vượt 4× để tránh cắt trắng</td><td>Emissive 10× → mất chi tiết, cháy trắng</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="body rv" style="margin-top:34px">
+        <p>
+          <strong>Nguyên tắc vật liệu:</strong> mỗi cảnh chỉ được có <strong>một</strong> vật liệu "anh hùng" —
+          vật liệu được phép dùng ngân sách kỹ thuật cao nhất. Bài 01 là thuỷ tinh. Bài 02 là tuyết.
+          Bài 03 là gỗ. Bài 04 là tán lá. Các vật liệu còn lại phải tiết kiệm để nhường chỗ.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 ============ -->
+  <section id="s05">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-num">05</div>
+        <div>
+          <h2>Ngữ pháp chuyển động: chỉ hai họ</h2>
+          <p class="lede">Giới hạn là thứ tạo phong cách. NOËL chỉ cho phép hai lý do để một thứ chuyển động.</p>
+        </div>
+      </div>
+
+      <div class="grid g2 rv">
+        <div class="card">
+          <span class="k">Họ A</span>
+          <h4>Vật lý — khối lượng chịu lực</h4>
+          <p>Mọi chuyển động có quán tính: camera dolly, quả cầu lắc, rèm lay, trang giấy lật, hạt tuyết rơi. Có khối lượng, có giảm tốc, có dao động tắt dần.</p>
+          <p style="color:var(--mist-3)">Đường cong: spring, stiffness 120–200, damping 18–30. Không dùng ease-in-out tuyến tính cho bất cứ thứ gì có khối lượng.</p>
+        </div>
+        <div class="card">
+          <span class="k">Họ B</span>
+          <h4>Ánh sáng — trạng thái đổi</h4>
+          <p>Mọi thay đổi không có khối lượng: độ sáng, nhiệt độ màu, mật độ sương, ngưỡng bloom, độ tương phản. Đây là họ duy nhất được phép dùng fade.</p>
+          <p style="color:var(--mist-3)">Đường cong: decelerate <code>cubic-bezier(.22,.61,.36,1)</code>. Không spring — ánh sáng không nảy.</p>
+        </div>
+      </div>
+
+      <div class="tbl-wrap rv">
+        <table>
+          <thead>
+            <tr><th>Token</th><th>Thời lượng</th><th>Đường cong</th><th>Dùng cho</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>micro</code></td><td>120ms</td><td>decelerate</td><td>Hover, focus ring, đổi màu chữ</td></tr>
+            <tr><td><code>standard</code></td><td>240ms</td><td>decelerate</td><td>Mở panel, đổi trạng thái điều khiển</td></tr>
+            <tr><td><code>transition</code></td><td>420ms</td><td>decelerate</td><td>Chuyển section, đổi viewpoint trong cùng thế giới</td></tr>
+            <tr><td><code>cinematic</code></td><td>900ms</td><td>decelerate, không overshoot</td><td>Camera path, reveal quan trọng</td></tr>
+            <tr><td><code>ambient</code></td><td>2.400ms+</td><td>sin / nhiễu Perlin</td><td>Lửa, sương, cực quang, đèn thở</td></tr>
+            <tr><td><code>extinction</code></td><td>1.100ms tổng</td><td>2 pha: tắt 380ms → tối 400ms → bùng 320ms</td><td>Chuyển thế giới (xem mục 08)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid g3 rv" style="margin-top:30px">
+        <div class="card"><span class="k">Quy tắc 01</span><h4>Một chuyển động anh hùng mỗi khung hình</h4><p>Mỗi viewport chỉ được có một thứ chuyển động mạnh. Mọi thứ khác là vi mô. Hai thứ cùng tranh sự chú ý = không thứ nào được nhìn.</p></div>
+        <div class="card"><span class="k">Quy tắc 02</span><h4>Cuộn không bao giờ bằng scroll gốc</h4><p>Scroll gốc được lấy mẫu rồi làm mượt bằng lerp có damping (0.08–0.12/frame). Camera không bao giờ nhận giá trị scroll thô.</p></div>
+        <div class="card"><span class="k">Quy tắc 03</span><h4>Không animation nào chặn input</h4><p>Người dùng luôn có thể tương tác trong lúc chuyển động. Mọi transition phải huỷ được giữa đường, không có trạng thái "đang bận".</p></div>
+        <div class="card"><span class="k">Quy tắc 04</span><h4>Giảm chuyển động là một chế độ thật</h4><p><code>prefers-reduced-motion</code> không phải giảm tốc độ. Nó thay bằng chế độ tĩnh: ảnh nền cố định, section hiện bằng fade, không camera dolly, không particle.</p></div>
+        <div class="card"><span class="k">Quy tắc 05</span><h4>Không chuyển động nào lặp vô hạn ở tiền cảnh</h4><p>Vật thể lặp vô hạn chỉ được nằm ở hậu cảnh (sương, tuyết xa, cực quang). Tiền cảnh lặp = mỏi mắt sau 40 giây.</p></div>
+        <div class="card"><span class="k">Quy tắc 06</span><h4>Trễ theo tầng, không trễ ngẫu nhiên</h4><p>Stagger dùng bội số 40ms theo thứ tự không gian (trái→phải, gần→xa). Không dùng delay random — mắt đọc được sự tuỳ tiện.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06 ============ -->
+  <section id="s06">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-num">06</div>
+        <div>
+          <h2>Hệ bố cục <em>Khung cửa</em></h2>
+          <p class="lede">Đây là phát minh giao diện chính của NOËL, và là câu trả lời trực tiếp cho việc "liquid glass" đã thành mặc định.</p>
+        </div>
+      </div>
+
+      <div class="body rv">
+        <p>
+          Trong hầu hết site 3D, giao diện là một lớp kính nổi phía trên cảnh. Nó hoạt động, nhưng nó luôn
+          tự nhắc người xem rằng: "đây là web, phía sau là trang trí". Khoảng cách đó phá vỡ cảm giác nhập cảnh.
+        </p>
+        <p>
+          NOËL làm ngược lại. Nội dung được đặt vào <strong>những ô cửa có thật trong kiến trúc của cảnh</strong>:
+          khung cửa sổ trong phòng khách, ô gạch trên tường lò sưởi, khe giữa các gáy sách, khoảng trống giữa
+          các tầng cành thông. Lớp DOM 2D được <strong>mask theo đúng hình học của ô cửa đó</strong> —
+          cùng tỷ lệ, cùng bo góc, cùng độ dày viền.
+        </p>
+        <p>
+          Kết quả: giao diện không nổi trên cảnh, nó <em>nằm trong</em> cảnh. Nhưng vẫn là DOM thật, chọn chữ được,
+          screen reader đọc được, keyboard tab được. Đây là điểm mà một canvas thuần không làm được.
+        </p>
+      </div>
+
+      <div class="grid g3 rv">
+        <div class="card">
+          <span class="k">Archetype 01</span>
+          <h4>Cửa sổ đôi</h4>
+          <p>Hai ô dọc, tỷ lệ 3:4, ngăn bởi thanh đứng. Dùng cho nội dung đối thoại — một bên là chữ, một bên là cảnh. Xuất hiện ở Bài 03.</p>
+        </div>
+        <div class="card">
+          <span class="k">Archetype 02</span>
+          <h4>Gờ lò sưởi</h4>
+          <p>Dải ngang thấp, neo đáy khung hình, chứa điều khiển. Vì lò sưởi ở dưới, mắt đã ở đó. Không bao giờ đặt CTA ở giữa màn hình.</p>
+        </div>
+        <div class="card">
+          <span class="k">Archetype 03</span>
+          <h4>Khe gáy sách</h4>
+          <p>Cột hẹp dọc, chứa danh mục và chỉ mục. Chỉ xuất hiện khi camera ở gần kệ sách — giao diện xuất hiện theo vị trí, không theo scroll.</p>
+        </div>
+        <div class="card">
+          <span class="k">Archetype 04</span>
+          <h4>Khoảng tán</h4>
+          <p>Vùng âm giữa các tầng cành, dùng cho tiêu đề lớn. Chữ đè lên khoảng tối, không đè lên vật thể phức tạp.</p>
+        </div>
+        <div class="card">
+          <span class="k">Archetype 05</span>
+          <h4>Mép băng</h4>
+          <p>Đường chéo mềm theo rìa hồ băng hoặc triền núi, dùng cho caption và metadata. Không dùng cho nội dung cần đọc dài.</p>
+        </div>
+        <div class="card">
+          <span class="k">Luật cứng</span>
+          <h4>Không quá 2 ô cửa mỗi khung hình</h4>
+          <p>Nhiều hơn hai vùng nội dung = mất điểm neo thị giác. Nếu cần nhiều hơn, phải tách thành viewpoint khác.</p>
+        </div>
+      </div>
+
+      <div class="body rv" style="margin-top:34px">
+        <p>
+          <strong>Chế độ tương phản cao:</strong> mask hình học bị vô hiệu hoá, thay bằng panel đặc có viền 1px
+          và nền <code>#0A1418</code> độ mờ 96%. Bố cục giữ nguyên vị trí, chỉ mất hiệu ứng xuyên thấu.
+          Đây là điều kiện để hệ này không biến thành rào cản tiếp cận.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 07 ============ -->
+  <section id="s07">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-num">07</div>
+        <div>
+          <h2>Bốn bài nghiên cứu ánh sáng</h2>
+          <p class="lede">Mỗi thế giới là một hiện tượng quang học, không phải một phông nền. Bốn cảnh, bốn định luật, bốn cảm xúc khác nhau.</p>
+        </div>
+      </div>
+
+      <div class="worlds">
+        <article class="world rv">
+          <div class="plate s-aurora"><span class="idx">BÀI 01</span></div>
+          <div class="inner">
+            <h4>Băng &amp; Khúc xạ</h4>
+            <div class="sub">Aurora Christmas</div>
+            <p>Luận đề: ánh sáng đi <em>xuyên qua</em> vật thể. Hồ băng đóng vai trò thấu kính khổng lồ; cực quang là nguồn sáng diện rộng phản chiếu hai lần — trên trời và trên mặt băng.</p>
+            <p>Điểm khác biệt so với mọi cảnh tuyết thông thường: <strong>mặt băng là nhân vật chính</strong>, không phải cây thông. Cây đứng trên băng, phản chiếu xuống dưới, và phản xạ đó bị nứt vỡ theo vết nứt của băng.</p>
+            <div class="facts">
+              <div class="fact"><b>Anh hùng</b><span>Thuỷ tinh &amp; băng</span></div>
+              <div class="fact"><b>Hiện tượng</b><span>Khúc xạ + phản xạ kép</span></div>
+              <div class="fact"><b>Nhiệt độ</b><span>9.000–12.000K</span></div>
+              <div class="fact"><b>Chi tiết</b><span>Tầng cành riêng biệt, quả cầu thuỷ tinh có transmission, đồng thau, dây đèn vàng, ngôi sao trên đỉnh, núi tuyết, sương mù, cực quang dạng rèm nhiễu</span></div>
+            </div>
+            <div class="test">Nghiệm thu: ảnh chụp không UI phải cho thấy phản chiếu của cây đứt đoạn theo vết nứt băng, và ít nhất 2 vùng nhiệt độ màu tách biệt rõ.</div>
+          </div>
+        </article>
+
+        <article class="world rv">
+          <div class="plate s-alpine"><span class="idx">BÀI 02</span></div>
+          <div class="inner">
+            <h4>Không khí loãng</h4>
+            <div class="sub">Alpine Christmas</div>
+            <p>Luận đề: ở độ cao lớn, không khí trong nên ánh sáng <em>không bị tán xạ</em>. Đây là bài duy nhất được phép sắc cạnh, tương phản cao, bóng đổ dài và rõ.</p>
+            <p>Đối lập có chủ đích với Bài 01: không sương, không quầng. Chính vì ba bài kia đều mềm, bài này được phép cứng — và sự tương phản đó làm cả bốn bài mạnh hơn.</p>
+            <div class="facts">
+              <div class="fact"><b>Anh hùng</b><span>Tuyết &amp; đá</span></div>
+              <div class="fact"><b>Hiện tượng</b><span>Bóng đổ dài, tương phản cao</span></div>
+              <div class="fact"><b>Nhiệt độ</b><span>7.500K + điểm 2.700K</span></div>
+              <div class="fact"><b>Chi tiết</b><span>Cây trung tâm lớn, địa hình tuyết, vệt đèn dẫn, quà nổi, đồ trang trí, chiều sâu khí quyển, ánh sáng xanh–ngọc</span></div>
+            </div>
+            <div class="test">Nghiệm thu: phải đếm được ≥ 3 lớp chiều sâu (tiền / trung / hậu cảnh) chỉ bằng chênh lệch độ tương phản, không cần sương.</div>
+          </div>
+        </article>
+
+        <article class="world rv">
+          <div class="plate s-room"><span class="idx">BÀI 03</span></div>
+          <div class="inner">
+            <h4>Gỗ &amp; Lửa</h4>
+            <div class="sub">Cozy Living Room — cảnh mở đầu đề xuất</div>
+            <p>Luận đề: vật liệu <em>hấp thụ</em> ánh sáng. Gỗ và vải nuốt ánh sáng ấm; kính cửa sổ chỉ cho ánh lạnh đi qua. Toàn bộ cảm xúc nằm ở đường biên giữa hai vùng đó.</p>
+            <p>Đây là cảnh mang bản sắc NOËL rõ nhất: <strong>một căn phòng ấm nhìn ra một mùa đông ẩm ướt</strong>. Hơi nước bám mặt trong kính, tuyết rơi phía ngoài nhưng không rơi vào trong, và mỗi lần lửa bùng thì bóng trên tường đổi hình.</p>
+            <div class="facts">
+              <div class="fact"><b>Anh hùng</b><span>Gỗ, vải, lửa</span></div>
+              <div class="fact"><b>Hiện tượng</b><span>Hấp thụ + tán xạ qua kính ẩm</span></div>
+              <div class="fact"><b>Nhiệt độ</b><span>2.200K trong / 6.500K ngoài</span></div>
+              <div class="fact"><b>Chi tiết</b><span>Cây thông, lò sưởi lửa động, kệ sách từng cuốn riêng, bàn ghế gỗ, cửa sổ lớn, rèm, sàn gỗ, bít tất treo, hộp quà, nến, tranh tường, tuyết ngoài cửa sổ</span></div>
+            </div>
+            <div class="test">Nghiệm thu: ảnh chụp phải thấy (1) ≥ 3 vùng nhiệt độ màu, (2) phản xạ cửa sổ trên sàn gỗ, (3) bóng lửa động trên tường, (4) tuyết ngoài nhưng không trong phòng, (5) ≥ 12 vật thể nhận diện được riêng biệt.</div>
+          </div>
+        </article>
+
+        <article class="world rv">
+          <div class="plate s-forest"><span class="idx">BÀI 04</span></div>
+          <div class="inner">
+            <h4>Sương &amp; Tán lá</h4>
+            <div class="sub">Enchanted Christmas Forest</div>
+            <p>Luận đề: ánh sáng bị <em>tán xạ thể tích</em>. Sương không phải lớp phủ mờ — nó là môi trường có mật độ, và mật độ thay đổi theo độ cao và theo thời gian.</p>
+            <p>Bài này kiểm tra khả năng dựng nhiều cây chất lượng cao cùng lúc: instancing theo tầng, LOD theo khoảng cách, và quan trọng nhất — <strong>không cây nào được là bản sao của cây khác</strong>.</p>
+            <div class="facts">
+              <div class="fact"><b>Anh hùng</b><span>Tán lá &amp; sương</span></div>
+              <div class="fact"><b>Hiện tượng</b><span>Tán xạ thể tích, tia sáng</span></div>
+              <div class="fact"><b>Nhiệt độ</b><span>8.000K + đèn lồng 1.900K</span></div>
+              <div class="fact"><b>Chi tiết</b><span>Nhiều cây thông chi tiết, cành phủ tuyết, địa hình rừng, lối đi, đồ trang trí, ánh sáng khí quyển, yếu tố phát sáng, biến thiên chiều sâu</span></div>
+            </div>
+            <div class="test">Nghiệm thu: ở 3 khoảng cách camera khác nhau, mật độ sương phải thay đổi nhìn thấy được; và không được có 2 cây trùng silhouette trong cùng khung hình.</div>
+          </div>
+        </article>
+      </div>
+
+      <div class="callout rv" style="margin-top:36px">
+        <div class="tag">Đề xuất thay đổi thứ tự thi công</div>
+        <p>
+          Bản spec gốc yêu cầu làm Bài 01 (Aurora) trước. Tôi đề nghị <strong>đảo lại: làm Bài 03 (Gỗ &amp; Lửa) trước</strong>.
+        </p>
+        <p>
+          Lý do: Bài 03 là nơi luận đề "ánh sáng trong sương" thể hiện rõ nhất và cũng là cảnh <em>khó nhất về vật liệu</em>
+          (gỗ, vải, lửa, kính ẩm, gốm). Nếu pipeline vật liệu và ánh sáng sống được trong một căn phòng kín,
+          nó sẽ sống được ở ngoài trời. Làm ngược lại thì rất dễ xây một pipeline chỉ giỏi làm cảnh rộng — và
+          phải viết lại khi vào trong nhà. Ngoài ra, cảnh trong nhà là cảnh <em>ít ai làm</em>, nên nó là nơi
+          bản sắc khác biệt xuất hiện sớm nhất.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 08 ============ -->
+  <section id="s08">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-num">08</div>
+        <div>
+          <h2>Năm dấu ấn tương tác</h2>
+          <p class="lede">Những thứ phải nhận ra được sau khi đóng tab. Mỗi dấu ấn có lý do vật lý, không phải để gây ấn tượng.</p>
+        </div>
+      </div>
+
+      <div class="grid g2 rv">
+        <div class="card">
+          <span class="k">Dấu ấn 01</span>
+          <h4>Ngọn nến dẫn đường</h4>
+          <p>Con trỏ không phải mũi tên — nó là một nguồn sáng điểm. Trong sương, nó tạo quầng thật (tính trong shader sương, không phải div blur). Hạt tuyết gần nó sáng lên. Bề mặt kim loại phản chiếu nó.</p>
+          <p>Hệ quả: mọi hover state trở thành <em>phản ứng với ánh sáng</em>, không phải đổi màu nền. Đây là điều không tham chiếu nào làm vì nó đòi hỏi shader, không đòi hỏi CSS.</p>
+        </div>
+        <div class="card">
+          <span class="k">Dấu ấn 02</span>
+          <h4>Tắt đèn</h4>
+          <p>Chuyển thế giới không phải fade hay wipe. Ánh sáng <em>co lại vào một điểm</em> (ngọn nến / ngôi sao trên đỉnh cây), giữ tối khoảng 400ms chỉ còn âm thanh, rồi ánh sáng của thế giới mới <em>bùng ra từ chính điểm đó</em>.</p>
+          <p>Kỹ thuật: ramp exposure + tăng vignette + tăng mật độ sương + duck audio. Rẻ, nhưng cảm giác rất đắt — và nó biến "chuyển cảnh" thành một sự kiện có nghĩa.</p>
+        </div>
+        <div class="card">
+          <span class="k">Dấu ấn 03</span>
+          <h4>Hơi ẩm</h4>
+          <p>Một lớp hiệu ứng xuyên suốt: hơi nước trên kính, mặt đất ướt phản chiếu, sương bám ở rìa tầm nhìn. Nó là thứ khiến NOËL không thể bị nhầm với một site Giáng Sinh châu Âu.</p>
+          <p>Đây cũng là ràng buộc kỹ thuật: cần screen-space refraction nhẹ + fog có mật độ theo độ cao.</p>
+        </div>
+        <div class="card">
+          <span class="k">Dấu ấn 04</span>
+          <h4>Quà mở bằng cử chỉ</h4>
+          <p>Bóp ngón (pinch) để chọn, xoè tay (open palm) để mở, nắm tay (fist) để đẩy lùi. Mỗi cử chỉ có phản hồi vật lý riêng — quà không "biến mất", nắp quà <em>bật lên</em> theo lực.</p>
+          <p>Không có cử chỉ nào không có phương án thay thế bằng chuột/bàn phím. Hand tracking là tăng cường, không phải điều kiện.</p>
+        </div>
+        <div class="card">
+          <span class="k">Dấu ấn 05</span>
+          <h4>Bài học ánh sáng</h4>
+          <p>Mỗi thế giới được giới thiệu bằng một câu mô tả hiện tượng quang học của nó, hiện ra như một dòng chú thích nhỏ trong ô cửa — không phải màn hình "loading world 2/4".</p>
+          <p>Điều này biến việc khám phá thành việc học, và cho người xem một lý do để đi tiếp ngoài "xem cảnh đẹp".</p>
+        </div>
+        <div class="card">
+          <span class="k">Nguyên tắc chung</span>
+          <h4>Không có nút trang trí</h4>
+          <p>Mỗi điều khiển phải làm một việc có thể kiểm chứng. Nếu một nút chưa có chức năng, nó không được xuất hiện trên giao diện — kể cả ở dạng "coming soon".</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 09 ============ -->
+  <section id="s09">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-num">09</div>
+        <div>
+          <h2>Kiến trúc &amp; ngân sách hiệu năng</h2>
+          <p class="lede">Trung thực về backend đồ hoạ trước khi hứa bất cứ điều gì. Mọi con số dưới đây là ngân sách cần đo, không phải kết quả.</p>
+        </div>
+      </div>
+
+      <div class="callout rv">
+        <div class="tag">Về WebGPU — nói thẳng</div>
+        <p>
+          Ba.js đã có <code>WebGPURenderer</code>, nhưng hệ sinh thái vật liệu/node và độ phủ tính năng vẫn chưa
+          tương đương WebGL2 cho một cảnh PBR nặng có transmission và post-processing. Vì vậy:
+        </p>
+        <p>
+          <strong>WebGL2 là đường production chính.</strong> WebGPU là backend thử nghiệm, bật sau feature flag,
+          chỉ khi vượt qua bộ test hình ảnh giống hệt bản WebGL2. Không được tuyên bố "hỗ trợ WebGPU"
+          khi chưa có ảnh so sánh và số đo. Compute shader (WGSL) chỉ dùng cho particle khi backend đó thực sự chạy —
+          nếu không, dùng biến thể fragment/transform-feedback trên WebGL2.
+        </p>
+      </div>
+
+      <div class="grid g3 rv">
+        <div class="card"><span class="k">Lõi</span><h4>App &amp; vòng đời</h4><p>Bootstrap, scene registry, state store, event bus, resource manager, router, error boundary, config theo môi trường.</p></div>
+        <div class="card"><span class="k">Đồ hoạ</span><h4>Renderer</h4><p>Backend detection, pipeline, post FX (tonemap, bloom, vignette, fog), color management, context-loss recovery.</p></div>
+        <div class="card"><span class="k">Thế giới</span><h4>Scene</h4><p>GLTF loader có validate, procedural geometry, PBR material library, IBL, shadow, LOD, instancing.</p></div>
+        <div class="card"><span class="k">Mô phỏng</span><h4>Simulation</h4><p>Particle engine, snow, fire, wind field, aurora. Tất cả chạy trên cùng một interface <code>SimSystem</code>.</p></div>
+        <div class="card"><span class="k">Thị giác máy</span><h4>Vision</h4><p>Worker riêng, MediaPipe HandLandmarker, One Euro Filter, dự đoán có giới hạn, gesture hysteresis.</p></div>
+        <div class="card"><span class="k">Âm thanh</span><h4>Audio</h4><p>Web Audio graph, AnalyserNode FFT, spectral flux beat detection, envelope làm mượt, duck khi chuyển cảnh.</p></div>
+      </div>
+
+      <div class="tbl-wrap rv">
+        <table>
+          <thead>
+            <tr><th>Hồ sơ</th><th>Độ phân giải</th><th>Draw call</th><th>Triangle</th><th>Particle</th><th>Post FX</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Desktop cao</strong></td><td>1440p, DPR ≤ 1.5</td><td>≤ 120</td><td>≤ 1.5M</td><td>≤ 60k</td><td>Đầy đủ + transmission</td></tr>
+            <tr><td><strong>Desktop cân bằng</strong></td><td>1080p, DPR 1.0</td><td>≤ 80</td><td>≤ 800k</td><td>≤ 30k</td><td>Bloom + fog, không SSAO</td></tr>
+            <tr><td><strong>Mobile</strong></td><td>720p, DPR 1.0–1.25</td><td>≤ 45</td><td>≤ 300k</td><td>≤ 12k</td><td>Tonemap + bloom rẻ</td></tr>
+            <tr><td><strong>Yếu / tiết kiệm pin</strong></td><td>720p, DPR 1.0</td><td>≤ 25</td><td>≤ 120k</td><td>≤ 4k</td><td>Chỉ tonemap</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid g2 rv" style="margin-top:30px">
+        <div class="card">
+          <span class="k">Ngân sách tải</span>
+          <h4>Trang đầu ≤ 6MB nén</h4>
+          <ul>
+            <li>HDRI: KTX2, 1k cho mobile, 2k cho desktop, ≤ 2MB</li>
+            <li>Texture: Basis/KTX2, không bao giờ PNG cho map PBR</li>
+            <li>Geometry: Draco hoặc meshopt</li>
+            <li>Font: 2 họ, subset vietnamese + latin, <code>font-display:swap</code></li>
+            <li>LCP mục tiêu ≤ 2.5s trên 4G (đo, không đoán)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="k">Ngân sách khung hình</span>
+          <h4>16.6ms là tổng, không phải mục tiêu GPU</h4>
+          <ul>
+            <li>Main thread JS: ≤ 6ms/frame</li>
+            <li>Không cấp phát trong vòng lặp render (zero-alloc)</li>
+            <li>Texture memory: ≤ 250MB desktop</li>
+            <li>Không tăng bộ nhớ sau 10 phút chạy liên tục</li>
+            <li>Context loss phải phục hồi được, không reload trang</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 10 ============ -->
+  <section id="s10">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-num">10</div>
+        <div>
+          <h2>Lộ trình &amp; tiêu chí thoát pha</h2>
+          <p class="lede">Mỗi pha có một điều kiện thoát kiểm chứng được. Không qua cửa thì không sang pha sau.</p>
+        </div>
+      </div>
+
+      <div class="rv">
+        <div class="phase">
+          <div class="p-num">P0</div>
+          <div><h4>Chốt nền tảng</h4><p>Quyết định Hướng A/B, dựng repo, Vite + TS + Three.js, ESLint, CI build, cấu trúc thư mục module, error boundary, logger.</p></div>
+          <div class="exit"><b>Thoát pha</b>Build production chạy; cảnh trống render 1 khung hình; CI xanh.</div>
+        </div>
+        <div class="phase">
+          <div class="p-num">P1</div>
+          <div><h4>Hệ vật liệu &amp; ánh sáng</h4><p>Material library 10 vật liệu, IBL, tonemap ACES, bloom có ngưỡng, fog thể tích, color management. Chưa làm cảnh — chỉ làm bộ công cụ.</p></div>
+          <div class="exit"><b>Thoát pha</b>Một "phòng thử vật liệu" hiển thị đủ 10 chất liệu, chụp ảnh so sánh được.</div>
+        </div>
+        <div class="phase">
+          <div class="p-num">P2</div>
+          <div><h4>Bài 03 — Gỗ &amp; Lửa (lát cắt dọc)</h4><p>Dựng đầy đủ một cảnh hoàn chỉnh: cây, lò sưởi lửa động, kệ sách, cửa sổ, tuyết ngoài, ánh sáng 2 vùng nhiệt độ. Đây là pha quyết định.</p></div>
+          <div class="exit"><b>Thoát pha</b>Vượt 5 điểm nghiệm thu ở mục 07; đo được 60fps ở hồ sơ cân bằng.</div>
+        </div>
+        <div class="phase">
+          <div class="p-num">P3</div>
+          <div><h4>Mô phỏng môi trường</h4><p>Particle engine thống nhất, tuyết nhiều tầng, lửa, trường gió, cực quang. Tất cả sau interface chung, có ngân sách riêng.</p></div>
+          <div class="exit"><b>Thoát pha</b>Bật/tắt từng hệ độc lập không gây rò rỉ; số hạt giảm theo hồ sơ thiết bị.</div>
+        </div>
+        <div class="phase">
+          <div class="p-num">P4</div>
+          <div><h4>Tương tác &amp; thị giác máy</h4><p>Interaction bus thống nhất, raycast, ngọn nến dẫn đường, hand tracking trong worker với One Euro Filter, gesture hysteresis, fallback chuột/phím đầy đủ.</p></div>
+          <div class="exit"><b>Thoát pha</b>Đo được độ trễ landmark → phản hồi; mọi hành động cử chỉ có đường thay thế bàn phím.</div>
+        </div>
+        <div class="phase">
+          <div class="p-num">P5</div>
+          <div><h4>Trải nghiệm &amp; studio</h4><p>Camera path, chuyển cảnh "tắt đèn", bốn thế giới, chụp ảnh, ghi hình bằng MediaRecorder, tuỳ biến ánh sáng, lời chắn cá nhân hoá, lưu cấu hình.</p></div>
+          <div class="exit"><b>Thoát pha</b>Đi hết 4 thế giới không reload; file ghi hình mở được; ảnh chụp đúng tỷ lệ.</div>
+        </div>
+        <div class="phase">
+          <div class="p-num">P6</div>
+          <div><h4>Nền tảng</h4><p>Responsive, accessibility (focus, contrast, reduced-motion), i18n VI/EN, SEO + OG, CSP, sanitize đầu vào, provenance asset.</p></div>
+          <div class="exit"><b>Thoát pha</b>Điều hướng chỉ bằng bàn phím; kiểm tra tương phản đạt AA; build có metadata đầy đủ.</div>
+        </div>
+        <div class="phase">
+          <div class="p-num">P7</div>
+          <div><h4>Kiểm định cuối</h4><p>Đo frame time, memory trend 10 phút, thời gian tải, độ trễ tương tác. Soi sản phẩm thật, không soi code.</p></div>
+          <div class="exit"><b>Thoát pha</b>Bảng số đo thực tế được điền; mọi mục chưa đạt bị ghi rõ là chưa đạt.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 11 ============ -->
+  <section id="s11">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-num">11</div>
+        <div>
+          <h2>Cách các ý tưởng được chắt lọc</h2>
+          <p class="lede">Không có dòng nào ở đây là "lấy từ site X". Mỗi dòng là: quan sát một mẫu hình → rút ra nguyên lý → phát minh một câu trả lời riêng cho NOËL.</p>
+        </div>
+      </div>
+
+      <div class="tbl-wrap rv">
+        <table>
+          <thead>
+            <tr><th style="width:22%">Mẫu hình quan sát được</th><th style="width:26%">Vì sao nó hiệu quả</th><th style="width:34%">NOËL làm gì khác</th><th style="width:18%">Dấu ấn tạo ra</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Gallery phân loại theo khối chức năng (Footer, CTA, Pricing…)</td>
+              <td>Cho thấy component đã thành hàng hoá; người xem nhận ra cấu trúc trước khi nhận ra thương hiệu</td>
+              <td>Không cạnh tranh ở tầng component. Chuyển toàn bộ khác biệt lên tầng <em>hệ</em>: một luận đề ánh sáng, hai họ chuyển động, một hệ bố cục kiến trúc</td>
+              <td>Bản sắc hệ thống</td>
+            </tr>
+            <tr>
+              <td>Glassmorphism / "liquid glass" áp cho gần như mọi panel</td>
+              <td>Tạo chiều sâu rẻ, dễ đọc, hợp mọi nền</td>
+              <td>Đảo ngược: bỏ panel nổi. Nội dung nằm trong ô cửa có hình học thật của cảnh. Thuỷ tinh chỉ tồn tại trong 3D (transmission thật), không trong UI</td>
+              <td>Khung cửa</td>
+            </tr>
+            <tr>
+              <td>Scroll điều khiển camera, mỗi section một trạm</td>
+              <td>Tạo cảm giác liên tục, dễ điều hướng, dễ dựng</td>
+              <td>Giữ cơ chế camera nhưng đổi <em>bản chất chuyển cảnh</em>: chuyển thế giới là thay đổi trạng thái ánh sáng, không phải thay đổi vị trí</td>
+              <td>Tắt đèn</td>
+            </tr>
+            <tr>
+              <td>Hiệu ứng con trỏ: trail, blob, magnetic cursor</td>
+              <td>Gây thích thú tức thời, tạo cảm giác "được làm riêng"</td>
+              <td>Bỏ trail. Con trỏ trở thành nguồn sáng có mặt trong shader sương, chiếu sáng hạt và phản xạ kim loại — phản ứng vật lý thay vì hiệu ứng trang trí</td>
+              <td>Ngọn nến dẫn đường</td>
+            </tr>
+            <tr>
+              <td>Nền gần đơn sắc + một accent bão hoà (&lt; 8% pixel)</td>
+              <td>Tạo cảm giác cao cấp, giữ mắt ở nội dung, accent có sức nặng</td>
+              <td>Giữ nguyên kỷ luật, nhưng định nghĩa accent bằng <em>nhiệt độ màu</em> thay vì mã màu: mỗi thế giới có chữ ký Kelvin riêng, và ấm chỉ xuất hiện ở nơi có nguồn sáng</td>
+              <td>Bài học ánh sáng</td>
+            </tr>
+            <tr>
+              <td>Serif display rất lớn, tracking âm, cạnh sans rất nhỏ</td>
+              <td>Khoảng cách kích thước 8:1 tạo uy quyền; mắt đọc phân cấp trước khi đọc chữ</td>
+              <td>Giữ nguyên nguyên lý, nhưng thêm ràng buộc bản địa: mọi font phải vượt bài kiểm tra 134 ký tự có dấu. Đây là bộ lọc loại bỏ phần lớn font display đẹp</td>
+              <td>Typography có kiểm chứng</td>
+            </tr>
+            <tr>
+              <td>Cảnh Giáng Sinh: tuyết khô, núi cao, cây thông phát sáng</td>
+              <td>Khuôn mẫu dễ nhận, an toàn, ai cũng thấy "đúng Giáng Sinh"</td>
+              <td>Đổi khí hậu: mùa đông <em>ẩm</em>. Sương, ngưng tụ trên kính, mặt đất ướt phản chiếu, ánh sáng tán xạ trong hơi nước. Bốn thế giới thành bốn hiện tượng quang học khác nhau</td>
+              <td>Hơi ẩm</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="body rv" style="margin-top:34px">
+        <p>
+          Điểm chung của bảy dòng trên: <strong>mỗi phát minh đều là một ràng buộc, không phải một hiệu ứng thêm vào</strong>.
+          Bỏ glass panel là một ràng buộc. Cấm họ chuyển động thứ ba là một ràng buộc. Bắt mọi font vượt bài kiểm
+          tra dấu là một ràng buộc. Ràng buộc mới là thứ tạo ra phong cách — hiệu ứng chỉ tạo ra sự bận rộn.
+        </p>
+        <p>
+          Và đây là chỗ NOËL vượt các tham chiếu: những site kia có <em>nhiều hiệu ứng hay</em>. NOËL có
+          <em>một hệ thống nhất quán</em> giải thích được mọi hiệu ứng của nó bằng một câu duy nhất.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 12 ============ -->
+  <section id="s12">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-num">12</div>
+        <div>
+          <h2>Rủi ro &amp; năm quyết định cần chốt</h2>
+          <p class="lede">Không có phê duyệt cho những điểm dưới đây thì không nên viết dòng code nào.</p>
+        </div>
+      </div>
+
+      <div class="tbl-wrap rv">
+        <table>
+          <thead>
+            <tr><th style="width:26%">Quyết định</th><th style="width:30%">Phương án</th><th style="width:44%">Khuyến nghị &amp; lý do</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Repo</strong></td>
+              <td>A) Xây mới từ nền sạch<br>B) Bạn cung cấp repo NOËL hiện có</td>
+              <td><strong>A</strong> nếu không có code cũ thật. <strong>B</strong> nếu có — và khi đó phải audit trước, không sửa mù.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Cảnh làm trước</strong></td>
+              <td>A) Bài 03 — Gỗ &amp; Lửa<br>B) Bài 01 — Băng (theo spec gốc)</td>
+              <td><strong>A.</strong> Cảnh trong nhà là bài kiểm tra khắc nghiệt nhất cho pipeline vật liệu, và là nơi bản sắc khác biệt xuất hiện sớm nhất.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Chiến lược asset</strong></td>
+              <td>A) Thủ tục (procedural) là chính<br>B) Mua/gói model có giấy phép<br>C) Kết hợp</td>
+              <td><strong>C</strong>, nghiêng A. Cây thông dựng thủ tục theo tầng cành thường đẹp và kiểm soát tốt hơn model miễn phí. Model ngoài chỉ dùng khi thực sự tốt hơn, và phải có manifest nguồn gốc + giấy phép.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Ngôn ngữ mặc định</strong></td>
+              <td>A) Tiếng Việt mặc định, EN là toggle<br>B) Tự nhận diện trình duyệt</td>
+              <td><strong>A.</strong> Bản sắc bản địa là lợi thế; tự nhận diện làm hỏng trải nghiệm lần đầu và gây nhảy ngôn ngữ.</td>
+            </tr>
+            <tr>
+              <td><strong>5. Phạm vi hand tracking v1</strong></td>
+              <td>A) Đầy đủ: pinch / palm / fist / hai tay<br>B) Chỉ pinch-select, các cử chỉ khác để sau</td>
+              <td><strong>B</strong> cho v1. Một cử chỉ làm thật tốt, có đo độ trễ, có fallback, tốt hơn bốn cử chỉ làm nửa vời. Đây là điểm dễ sinh ra tuyên bố sai nhất trong toàn bộ spec.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid g2 rv" style="margin-top:34px">
+        <div class="card">
+          <span class="k">Rủi ro cao</span>
+          <h4>Bốn thế giới là phạm vi rất lớn</h4>
+          <p>Mỗi thế giới đầy đủ (theo đúng danh sách chi tiết trong spec) là một dự án riêng. Làm cả bốn cùng lúc sẽ dẫn tới bốn cảnh nửa vời.</p>
+          <p>Đề xuất: một cảnh đạt chuẩn trước, ba cảnh sau. Chất lượng một cảnh tốt hơn bốn cảnh trung bình — và đó chính là điều spec yêu cầu ở mục 18.</p>
+        </div>
+        <div class="card">
+          <span class="k">Rủi ro trung bình</span>
+          <h4>Hand tracking: quyền riêng tư &amp; hiệu năng</h4>
+          <p>Camera chỉ bật sau một cú click rõ ràng, có màn hình giải thích, tắt được bất cứ lúc nào. Model chạy trong worker, frame truyền qua <code>ImageBitmap</code> transferable, có huỷ tường minh.</p>
+          <p>Không có khung hình nào rời khỏi máy. Phải nói rõ điều này trên giao diện, không chỉ trong tài liệu.</p>
+        </div>
+        <div class="card">
+          <span class="k">Rủi ro trung bình</span>
+          <h4>Mobile nhiệt &amp; pin</h4>
+          <p>Điện thoại sẽ nóng và tụt pin với cảnh PBR nặng. Cần dynamic resolution + hạ mật độ hạt theo nhiệt độ ước lượng (qua frame time trung bình), không chỉ theo loại thiết bị.</p>
+        </div>
+        <div class="card">
+          <span class="k">Rủi ro thấp nhưng chắc chắn xảy ra</span>
+          <h4>Font tiếng Việt</h4>
+          <p>Rất nhiều font display đẹp thiếu glyph dấu chồng hai tầng hoặc đặt dấu sai vị trí. Phải test bằng ảnh render thật, không tin vào tên subset trên Google Fonts.</p>
+        </div>
+      </div>
+
+      <div class="callout rv" style="margin-top:40px;border-color:rgba(127,227,196,.28);background:linear-gradient(180deg,rgba(127,227,196,.06),rgba(127,227,196,.015))">
+        <div class="tag" style="color:var(--aurora)">Bước tiếp theo</div>
+        <p>
+          Tài liệu này dừng ở tầng định hướng, đúng như yêu cầu "chờ phê duyệt trước khi triển khai".
+          Khi bạn chốt năm quyết định ở trên, bước kế tiếp là <strong>P0 + P1</strong>: dựng repo và bộ công cụ
+          vật liệu/ánh sáng, kèm một phòng thử để bạn nhìn thấy 10 chất liệu trước khi tôi dựng bất kỳ cảnh nào.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span class="mono">NOËL · Định hướng sáng tạo v1.0</span>
+      <span class="mono">Nghiên cứu cảm hứng: MotionSites — chỉ tham chiếu, không tái sử dụng</span>
+      <span class="mono">Chưa triển khai · Chờ phê duyệt</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.body.classList.add('js');
+  var bar = document.getElementById('progress');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    bar.style.width = p + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  var items = document.querySelectorAll('.rv');
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function(el){ el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+  items.forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>
